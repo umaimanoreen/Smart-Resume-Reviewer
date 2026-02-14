@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Resume Reviewer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+
+    <div class="background-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+
+    <div class="chat-container">
+        <div class="chat-header">
+            <div class="header-info">
+                <div class="avatar">
+                    <i class="fas fa-file-alt"></i>
+                </div>
+                <div>
+                    <h2>Resume Reviewer AI</h2>
+                    <span class="status-dot"></span> <span class="status-text">Ready to Review</span>
+                </div>
+            </div>
+            <div class="header-actions">
+                <!-- <button id="theme-toggle"><i class="fas fa-moon"></i></button> -->
+            </div>
+        </div>
+
+        <div class="chat-box" id="chat-box">
+            <div class="message bot-message">
+                <div class="message-content">
+                    Hello! 👋 I'm your AI Resume Coach. 
+                    <br><br>
+                    Please upload your resume (PDF or DOCX) so I can review it and help you land that dream job!
+                </div>
+                <div class="timestamp">Just now</div>
+            </div>
+        </div>
+
+        <div class="input-area">
+            <form id="chat-form">
+                <label for="resume-upload" class="upload-btn" title="Upload Resume">
+                    <i class="fas fa-paperclip"></i>
+                </label>
+                <input type="file" id="resume-upload" accept=".pdf,.doc,.docx" hidden>
+                
+                <input type="text" id="user-input" placeholder="Type a message..." autocomplete="off">
+                <button type="submit" id="send-btn">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </form>
+            <div class="typing-indicator" id="typing-indicator" style="display: none;">
+                <span>AI is analyzing...</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+
+</html>
